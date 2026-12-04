@@ -1,0 +1,15 @@
+# From Table 2 of the supplied paper.
+optimizer: Adam
+embedding_dim: 768
+complex_lr: 0.001
+other_lr: 0.00003
+structural_negatives: 2048
+label_smoothing_coefficient: 0.9
+structural_loss_weight: 2.0
+multi_positive_target_weight: 0.015
+gate_penalty_weight: 0.00005
+datasets:
+  WN18RR: {epochs: 50, train_batch: 512, validation_batch: 128}
+  FB15k-237: {epochs: 50, train_batch: 512, validation_batch: 256}
+  NELL23K: {epochs: 80, train_batch: 512, validation_batch: 64}
+  NELL995: {epochs: 50, train_batch: 256, validation_batch: 32}

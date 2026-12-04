@@ -1,0 +1,24 @@
+{
+  "large_assets_excluded": [
+    {
+      "path": "backbone/local_models/bert-base-uncased/pytorch_model.bin",
+      "bytes": 440473133,
+      "sha256": "097417381d6c7230bd9e3557456d726de6e83245ec8b24f529f60198a67b203a",
+      "sha256_provenance": "server-computed hash, supplement manifest (weight bytes not provided)",
+      "original_server_path": "B1_B2_B4_CONTROLLED_20261016/pemlm/CAMP_WN_QUERY_PILOT_20261102/method_v1/rcp_cardinality_surprise_v2/Q_query_surprise/local_models/bert-base-uncased/pytorch_model.bin",
+      "role": "frozen_foundation_asset"
+    },
+    {
+      "path": "backbone/model/WN18RR_word_embeddings.pt",
+      "bytes": 124681938,
+      "sha256": "ee30ff6a0105eb6c9d3a2896d9bf74824d891dea6907b10cf7d360282c6574ac",
+      "sha256_provenance": "earlier server data freeze audit",
+      "original_server_path": "B1_B2_B4_CONTROLLED_20261016/pemlm/CAMP_WN_QUERY_PILOT_20261102/method_v1/rcp_cardinality_surprise_v2/Q_query_surprise/model/WN18RR_word_embeddings.pt",
+      "role": "frozen_foundation_asset"
+    }
+  ],
+  "model_weights_included": false,
+  "large_asset_count": 2,
+  "experiment": "FRESH_BLINDED_WN15_NATIVE_4D_57_TO_71",
+  "training_seed_selected_by_test": false
+}
