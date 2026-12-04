@@ -1,0 +1,37 @@
+# Official A*Net WN18RR model/training hyperparameters; mean-tie VALID ranking is used for HRC parity.
+# The dataset is instantiated by scripts/clean_dataset.py; no official auto-download is used.
+task:
+  class: HRCMeanTieKnowledgeGraphCompletion
+  model:
+    class: AStarNet
+    base_layer:
+      class: NBFNetConv
+      input_dim: 32
+      output_dim: 32
+      query_input_dim: 32
+      message_func: distmult
+      aggregate_func: pna
+      layer_norm: yes
+      dependent: no
+    num_layer: 6
+    short_cut: yes
+    node_ratio: 0.1
+  criterion: bce
+  num_negative: 32
+  strict_negative: yes
+  adversarial_temperature: 1
+  sample_weight: no
+  full_batch_eval: yes
+
+optimizer:
+  class: Adam
+  lr: 5.0e-3
+
+engine:
+  gpus: [0]       # CUDA_VISIBLE_DEVICES masks one physical GPU to logical cuda:0
+  batch_size: 64
+
+train:
+  num_epoch: 20
+
+metric: mrr
