@@ -1,0 +1,27 @@
+{
+  "status": "NATIVE4D_LOW_RESOURCE_PROTOCOL_FROZEN",
+  "fraction_pct": 20,
+  "source_archive": "/home/test/石言旭/知识图谱/知识图谱嵌入/PEMLM-KGC-main/CAMP_WN18RR_LOW_RESOURCE_SERVER_COLLECTION_FINAL_20261112.zip",
+  "source_archive_sha256": "552cd926828d3d8dab62f3680bae88778a91764cf48bf0e2b7dd09a84d279400",
+  "subset_sha256": "9f694fce388b7024eba9fd7305d9531f6b350f6e31a2f0c0999d0d40172076a2",
+  "subset_triples": 17367,
+  "full_train_sha256": "038612e783c215ee5f3ca9fbfca27b8d0739be1028fe4ee7c174aecf0b83d5df",
+  "valid_sha256": "d52fd1af091ece91e3e762d89af6e0db5a60e4b0a0b96dabcf057bd4514ff008",
+  "model_sha256": "d45a75380f6c75afc30ba691ce1b57c15107c1117a6b58b8872d4a23ef3a9d34",
+  "seeds": [
+    70,
+    60,
+    59,
+    61,
+    71
+  ],
+  "gpu": 6,
+  "epochs": 50,
+  "train_batch_size": 512,
+  "valid_batch_size": 128,
+  "test_access": "forbidden",
+  "train_only_calibration": true,
+  "init": "scratch; no warmstart or resume",
+  "sampling": "exact original fixed subset from frozen 20261112 archive, shared across five seeds",
+  "validation_filter": "sampled train and fixed clean valid; do not access full train during reduced-resource training"
+}

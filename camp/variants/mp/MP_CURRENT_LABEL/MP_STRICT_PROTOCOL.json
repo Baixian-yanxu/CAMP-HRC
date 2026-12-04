@@ -1,0 +1,33 @@
+{
+  "status": "NATIVE4D_MP_STRICT_CONTROL_READY",
+  "arm": "MP_CURRENT_LABEL",
+  "physical_gpu": 5,
+  "seeds": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    70,
+    71
+  ],
+  "epochs": 50,
+  "train_batch_size": 512,
+  "lambda_mp_target": "0.015",
+  "mp_target_mode": "current_label",
+  "mp_apply_mode": "multi_or_complex",
+  "initialization": "scratch_per_seed",
+  "model_selection": "best_raw_clean_valid_mrr",
+  "train_only_calibration": true,
+  "test_access_during_training": "forbidden",
+  "frozen_model_sha256": "d45a75380f6c75afc30ba691ce1b57c15107c1117a6b58b8872d4a23ef3a9d34",
+  "differences_from_full": {
+    "--mp_target_mode": [
+      "uniform",
+      "current_label"
+    ]
+  }
+}
