@@ -1,0 +1,20 @@
+name: camp-hrc
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch
+  - numpy
+  - scipy
+  - pandas
+  - tqdm
+  - pyyaml
+  - pip
+  - pip:
+      - transformers
+      - tokenizers
+      - scikit-learn
+# Candidate environment only. Match the original CUDA/PyTorch and Transformers
+# versions before reproducing experiments. A*Net uses a separate environment.
