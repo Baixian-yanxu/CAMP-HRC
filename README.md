@@ -1,6 +1,6 @@
 # CAMP-HRC: Knowledge Graph Completion with Hierarchical Relation-Conditioned Calibration
 
-[Overview](#overview) · [Repository](#repository-organization) · [Datasets](#datasets) · [Installation](#installation) · [Training](#training) · [Results](#results) · [Additional experiments](#additional-experiments)
+[Overview](#overview) · [Repository](#repository-organization) · [Datasets](#datasets) · [Installation](#installation) · [Training](#training) · [Results](#results) · [Additional experiments](#additional-experiments) · [Reproducibility](#reproducibility-notes)
 
 ## TL;DR
 
@@ -55,31 +55,39 @@ The prepared graph splits are under the corresponding `camp/<dataset>/backbone/d
 
 All training positives, neighborhood features and calibration statistics must be constructed from the training graph only. Validation is used for checkpoint selection; test triples must not update the model or calibration statistics.
 
-See Acknowledgements and usage for third-party data and code licensing considerations.
+Use the benchmark datasets in accordance with their respective usage conditions.
 
 ## Installation
 
 ```bash
+git clone https://github.com/Baixian-yanxu/CAMP-HRC.git
+cd CAMP-HRC
 conda env create -f environment.yml
 conda activate camp-hrc
 ```
 
-Core dependencies are listed in `environment.yml`. Dependency versions are not fully pinned, and the environment has not been verified end to end. Ensure compatibility with the original CUDA, PyTorch and Transformers versions. A*Net requires its own dependencies and setup scripts.
+The core dependencies are specified in `environment.yml`. Match the CUDA, PyTorch and Transformers versions to the original experimental environment. Follow the separate dependency and setup instructions for A*Net.
+
+Check GPU availability:
+
+```bash
+python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
+```
 
 ### Required external assets
 
-Large pretrained assets are not distributed with this repository. Obtain the matching frozen BERT foundation and dataset-specific pre-encoded semantic embedding matrices before training. A complete download or regeneration procedure for these assets is not yet provided. The WN18RR manifest `camp/wn18rr/EXTERNAL_ASSET_SHA256.json` records the expected paths and hashes, including:
+Prepare the matching frozen BERT foundation and dataset-specific pre-encoded semantic embedding matrices before training. Obtain large pretrained assets separately; the repository does not provide all asset downloads or regeneration steps. The WN18RR manifest `camp/wn18rr/EXTERNAL_ASSET_SHA256.json` records the expected paths and hashes, including:
 
 - `camp/wn18rr/backbone/local_models/bert-base-uncased/pytorch_model.bin`
 - `camp/wn18rr/backbone/model/WN18RR_word_embeddings.pt`
 
-FB15k-237 requires its original `FB15k237_word_embeddings_SAFE61.pt` and matching tokenizer/foundation assets in the locations expected by its source configuration. For NELL23K and NELL995, place the exact `word_embeddings.pt` under `camp/<dataset>/backbone/model/<dataset>/` alongside the tokenizer and semantic asset manifest. The `pilot_prepare.py` script provides preprocessing logic and requires the corresponding inputs and foundation assets.
+FB15k-237 requires its original `FB15k237_word_embeddings_SAFE61.pt` and matching tokenizer/foundation assets in the locations expected by its source configuration. For NELL23K and NELL995, place the exact `word_embeddings.pt` under `camp/<dataset>/backbone/model/<dataset>/` alongside the tokenizer and semantic asset manifest. Use `pilot_prepare.py` with the corresponding preprocessing inputs and foundation assets.
 
-Use matching embeddings and verify the provided hashes for reproducibility. Trained checkpoints are not included.
+Verify asset hashes and use the matching embeddings. Generate trained checkpoints through the training procedure below; pretrained experiment checkpoints are not included.
 
 ## Training
 
-Run the following dataset-specific training commands after preparing the required external assets. Use absolute output paths for WN18RR and FB15k-237.
+Run the dataset-specific training commands from the repository root after preparing the external assets. Use absolute output paths for WN18RR and FB15k-237.
 
 ```bash
 bash scripts/train_wn18rr.sh 59 /absolute/path/to/output
@@ -88,7 +96,7 @@ bash scripts/train_nell23k.sh 57
 bash scripts/train_nell995.sh 57
 ```
 
-Each command launches a single run. Use the corresponding experiment configurations and seeds for multi-run evaluation. Evaluation and transfer scripts require matching checkpoints and local path configuration.
+Each command launches one training run. Repeat with the experiment-specific seeds and configurations. Set local dataset, model and checkpoint paths in the evaluation and transfer scripts before running them.
 
 ### Main experiment configurations
 
@@ -106,7 +114,7 @@ Select the checkpoint with the highest validation MRR before calibration. Evalua
 
 ## Results
 
-Paired RAW and FULL results reported in Tables 3 and 4 of the paper, averaged over five runs per dataset.
+Paired RAW and FULL results reported in Tables 3 and 4 of the paper (five runs per dataset).
 
 | Dataset | Scoring | MRR | Hits@1 | Hits@3 | Hits@10 |
 |---|---|---:|---:|---:|---:|
@@ -133,7 +141,7 @@ Nine scoring variants are evaluated on the same 15 frozen WN18RR checkpoints. Se
 
 ### Multi-positive training controls
 
-The three MP variants (full MP, MP off, and current-label control) are provided as source overlays. To prepare a variant:
+The three MP variants (full MP, MP off, and current-label control) use source overlays. Prepare a variant with:
 
 ```bash
 python tools/prepare_variant.py mp/MP_OFF /absolute/path/to/variant
@@ -143,14 +151,14 @@ The variant needs its matching external model assets. Use the original training 
 
 ### Relation-wise calibration analysis
 
-The relation-wise rank-capture and significance-test source is in `tools/relation_analysis/`. Generate ranks using matching checkpoints and configure local paths before analysis. Precomputed ranks are not included.
+The relation-wise rank-capture and significance-test source is in `tools/relation_analysis/`. Generate ranks from the matching checkpoints and set local paths before running the analysis. Precomputed ranks are not included.
 
 <p align="center"><img src="figures/Figure6.png" width="90%" alt="Relation-wise analysis"></p>
 <p align="center"><a href="figures/Figure6.pdf">PDF</a></p>
 
 ### Low-resource experiments
 
-The implementations for the 20%, 40%, 60% and 80% training subsets are provided as source overlays in `camp/variants/low_resource/`; the full-resource implementation is in `camp/wn18rr/`.
+The source overlays for the 20%, 40%, 60% and 80% training subsets are in `camp/variants/low_resource/`; the full-resource implementation is in `camp/wn18rr/`.
 
 ```bash
 python tools/prepare_variant.py low_resource/LR20 /absolute/path/to/variant
@@ -181,14 +189,15 @@ HRC is applied to frozen SimKGC and A*Net backbones. The backbone implementation
 
 ## Reproducibility notes
 
-- Use the dataset splits, entity and relation mappings, and filtered evaluation protocol specified in the paper.
-- Construct neighborhood features, training positives, and calibration statistics from the training graph only.
-- Select checkpoints using validation MRR and compare RAW and FULL on the same frozen checkpoints.
-- Retain the experiment-specific configurations, random seeds, and numerical settings.
-- Prepare matching external assets and configure local paths before running the scripts.
+- Use the original dataset splits, entity–relation mappings and filtered ranking protocol.
+- Construct training positives, neighborhood features and HRC statistics exclusively from training triples.
+- Select backbone checkpoints by validation MRR before calibration.
+- Evaluate RAW and FULL using identical frozen checkpoints and test queries.
+- Follow the experiment-specific seeds, hyperparameters and numerical conventions in the paper.
+- Match dependency versions, verify external asset hashes and configure local paths before execution.
 
-Python syntax has been checked; end-to-end training, evaluation, and numerical reproduction have not yet been verified.
+The reported results are from the paper. The environment specification does not pin all dependency versions; validation of the distributed source covers Python syntax, rather than end-to-end numerical reproduction.
 
 ## Acknowledgements and usage
 
-The predictor builds upon PEMLM/PEMLM-F; cross-backbone experiments use SimKGC and A*Net. We thank the authors and maintainers of these implementations and benchmark datasets. Please cite the original publications and retain applicable license notices. Third-party code and datasets are subject to their respective licenses and usage conditions; redistribution permissions for the included materials have not yet been verified.
+The predictor builds upon PEMLM/PEMLM-F; cross-backbone experiments use SimKGC and A*Net. We acknowledge the authors and maintainers of these implementations and benchmark datasets. Cite the original publications, retain applicable license notices and verify redistribution permissions for third-party materials. The included materials have not undergone a complete redistribution-rights review.
