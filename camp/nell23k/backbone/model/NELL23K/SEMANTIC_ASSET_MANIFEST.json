@@ -1,0 +1,19 @@
+{
+  "status": "SEMANTIC_ASSETS_READY",
+  "dataset": "NELL23K",
+  "foundation_path": "/home/test/石言旭/知识图谱/知识图谱嵌入/PEMLM-KGC-main/CAMP_WN18RR_NATIVE4D_15SEED/backbone/local_models/bert-base-uncased",
+  "foundation_config_sha256": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+  "foundation_vocab_sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+  "vocab_size": 23330,
+  "embedding_dim": 768,
+  "data_sha256": {
+    "train.tsv": "e790d3e313e0f609b20e70fe088543ad4ecc305f9312d46535db11aed567b675",
+    "valid_filter.tsv": "c8a886f2b0522fe96d3e0fd28c38a0558fb62d878b844b8cd69ae0313fe147fa",
+    "entities.txt": "96089164c2d7fb497cd75fe5cf54bc5d02392c9b0cfe7aa335199a81f07292a1",
+    "reverse_relations.txt": "665d5e12e34eb5cdd6cdc95cf1c7df6bf6731e0004fdc0c196a66cbc61441bf5"
+  },
+  "tokenizer_sha256": "b8dcf5da0ffc9eb908fa792c092250991b5a3afd78540a567271e43896808a45",
+  "weights_sha256": "0e9c8f824cf3aafca0605337bf08f56264b1ee7f6874d7cdf5573b1ad029b91a",
+  "codex_english_label_coverage": null,
+  "semantic_init": "mean pretrained BERT token embeddings of available names/descriptions; NOT WN-specific embeddings"
+}
